@@ -23,6 +23,7 @@ def download_iShares():
 
     url_mapper = {
         "CNDX": f"{url_prefix}/uk-retail01-product-data/{url_suffix}&targetSite=ishares-uk&locale=en_GB&portfolioId=253741",
+        "OEF": f"{url_prefix}/blk-one01-product-data/{url_suffix}&targetSite=us-ishares&locale=en_US&portfolioId=239723",  # S&P 100
         "IVV": f"{url_prefix}/blk-one01-product-data/{url_suffix}&targetSite=us-ishares&locale=en_US&portfolioId=239726",  # S&P 500
         "IJH": f"{url_prefix}/blk-one01-product-data/{url_suffix}&targetSite=us-ishares&locale=en_US&portfolioId=239763",  # S&P 500 mid-cap
         "IJR": f"{url_prefix}/blk-one01-product-data/{url_suffix}&targetSite=us-ishares&locale=en_US&portfolioId=239774",  # S&P 500 small-cap
@@ -61,7 +62,7 @@ def download_iShares():
                                                                       data_map.get("isin").get("formattedValue"),
                                                                       )]
 
-            elif product in ["IVV", "IJH", "IJR", "IWB", "IWM", "IWV"]:
+            elif product in ["OEF", "IVV", "IJH", "IJR", "IWB", "IWM", "IWV"]:
                 w_key = "marketWeight" if "marketWeight" in data_map.keys() else "holdingPercent"
                 
                 ticker_df = [{"ticker": t, "name": n, "sector": s, "asset_class": asset_class, "weight": w, "isin": isin, "cusip": cusip, "sedol": sedol}
